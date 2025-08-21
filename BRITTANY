@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brittany te amo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: black;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('vintage-filter.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    #container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .love-drop {
+      position: absolute;
+      font-size: 3rem;
+      color: rgba(255, 192, 203, 1);
+      animation-name: loveDropDelay;
+      animation-duration: 5s;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      opacity: 0;
+    }
+
+    .center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      color: #ff00ff;
+      z-index: 2;
+    }
+
+    .love-explosion {
+      position: absolute;
+      font-size: 3rem;
+      color: rgba(255, 0, 255, 0.8);
+      animation: loveExplosion 2s ease-in-out;
+      z-index: 2;
+    }
+
+    @keyframes loveDropDelay {
+      0% {
+        opacity: 0;
+        transform: translateY(-100vh);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(100vh);
+      }
+    }
+
+    @keyframes loveExplosion {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <script>
+      let explosionCount = 0;
+
+      function createLoveDrops() {
+        const container = document.getElementById('container');
+
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const span = document.createElement('span');
+            span.textContent = 'Te amo';
+            span.classList.add('love-drop');
+            span.style.left = `${Math.random() * 100}vw`;
+            span.style.animationDelay = `${Math.random() * 2}s`;
+            container.appendChild(span);
+
+            setTimeout(() => {
+              span.remove();
+            }, 5000);
+          }, i * 50);
+        }
+      }
+
+      function createLoveExplosion(event) {
+        const container = document.getElementById('container');
+
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const span = document.createElement('span');
+            span.textContent = 'Te amo';
+            span.classList.add('love-explosion');
+            span.style.left = `${event.clientX - 75}px`;
+            span.style.top = `${event.clientY - 75}px`;
+            container.appendChild(span);
+
+            setTimeout(() => {
+              span.remove();
+            }, 2000);
+          }, i * 100);
+        }
+
+        explosionCount++;
+      }
+
+      setInterval(createLoveDrops, 1000);
+      document.getElementById('container').addEventListener('click', createLoveExplosion);
+
+      // 🔊 Reproducir audio automáticamente
+      window.addEventListener("load", () => {
+        const audio = document.getElementById("love-song");
+        audio.play().catch(() => {
+          // Si el navegador bloquea autoplay, se activa al primer clic
+          document.body.addEventListener("click", () => {
+            audio.play();
+          }, { once: true });
+        });
+      });
+    </script>
+
+    <!-- 🎵 Audio oculto, auto-reproducible -->
+    <audio id="love-song" src="https://files.catbox.moe/pxmkfp.mp3" autoplay loop></audio>
+
+    <div class="center-text">Te amo Brittany</div>
+  </div>
+</body>
+</html>
